@@ -1,0 +1,17 @@
+﻿# Build outputs
+bin/
+obj/
+out/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# NuGet
+packages/
+
+# OS
+.DS_Store
+Thumbs.db

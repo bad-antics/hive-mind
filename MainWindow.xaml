@@ -1,0 +1,272 @@
+<Window x:Class="HiveMind.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HIVE-MIND COMMAND &amp; CONTROL SYSTEM" 
+        Height="950" 
+        Width="1800"
+        WindowStartupLocation="CenterScreen"
+        Background="#000000"
+        MinHeight="700"
+        MinWidth="1200"
+        ResizeMode="CanResize">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="150"/>
+        </Grid.RowDefinitions>
+
+        <!-- ASCII Art Header -->
+        <Border Grid.Row="0" BorderBrush="#00FF00" BorderThickness="2" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Left: ASCII Art -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <TextBlock FontSize="11" FontWeight="Bold" Foreground="#00FF00" FontFamily="Consolas">
+                        <Run Text="╦ ╦╦╦  ╦╔═╗   ╔╦╗╦╔╗╔╔╦╗"/><LineBreak/>
+                        <Run Text="╠═╣║╚╗╔╝║╣ ───║║║║║║║ ║║"/><LineBreak/>
+                        <Run Text="╩ ╩╩ ╚╝ ╚═╝   ╩ ╩╩╝╚╝═╩╝"/>
+                    </TextBlock>
+                </StackPanel>
+                
+                <!-- Center: Status Info -->
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="[ COMMAND AND CONTROL SYSTEM v1.0 ]" 
+                               FontSize="16" 
+                               FontWeight="Bold"
+                               Foreground="#00FF00" 
+                               TextAlignment="Center"/>
+                    <TextBlock x:Name="SystemStatusText" 
+                               Text="[SYSTEM ONLINE] [AWAITING COMMANDS]" 
+                               FontSize="11" 
+                               Foreground="#33FF33" 
+                               TextAlignment="Center"
+                               Margin="0,3,0,0"/>
+                </StackPanel>
+                
+                <!-- Right: Network Info -->
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="20,0,0,0">
+                    <TextBlock x:Name="HiveMindIPText" 
+                               Text="HIVE-MIND IP: 0.0.0.0" 
+                               FontSize="14" 
+                               FontWeight="Bold"
+                               Foreground="#00FF00" 
+                               TextAlignment="Right"/>
+                    <TextBlock x:Name="NetworkInfoText" 
+                               Text="NETWORK: STANDBY | SPAWNS: 0 | PORT: 49152" 
+                               FontSize="10" 
+                               Foreground="#00AA00" 
+                               TextAlignment="Right"
+                               Margin="0,3,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Control Panel -->
+        <Border Grid.Row="1" BorderBrush="#00FF00" BorderThickness="2" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Command Operations Menu -->
+                <Menu Grid.Column="0" Background="Transparent" Foreground="#00FF00" FontSize="14" FontWeight="Bold" Margin="0,0,20,0">
+                    <MenuItem Header="[ COMMAND OPERATIONS ▼ ]" Height="40" Padding="15,8">
+                        <MenuItem Header="[SCAN NETWORK]" Click="ScanNetwork_Click" FontSize="13"/>
+                        <MenuItem Header="[DEEP SCAN]" Click="DeepScan_Click" FontSize="13"/>
+                        <MenuItem Header="[DETECT SPAWNS]" Click="DetectSpawns_Click" FontSize="13"/>
+                        <Separator/>
+                        <MenuItem Header="[SHARE FOLDER]" Click="ShareFolder_Click" FontSize="13"/>
+                        <MenuItem Header="[START SERVER]" Click="StartServer_Click" FontSize="13"/>
+                        <MenuItem x:Name="StopServerMenuItem" Header="[STOP SERVER]" Click="StopServer_Click" IsEnabled="False" FontSize="13"/>
+                        <Separator/>
+                        <MenuItem Header="[SHOW AUTH KEY]" Click="ShowAuthKey_Click" FontSize="13"/>
+                        <MenuItem Header="[REFRESH KEYS]" Click="RefreshKeys_Click" FontSize="13"/>
+                        <Separator/>
+                        <MenuItem Header="[EXPORT DATA]" Click="Export_Click" FontSize="13"/>
+                        <MenuItem Header="[REFRESH]" Click="Refresh_Click" FontSize="13"/>
+                    </MenuItem>
+                </Menu>
+                
+                <!-- Theme Selection Menu -->
+                <Menu Grid.Column="1" Background="Transparent" Foreground="#00FF00" FontSize="14" FontWeight="Bold">
+                    <MenuItem Header="[ THEME SELECTION ▼ ]" Height="40" Padding="15,8">
+                        <MenuItem Header="[TERMINAL GREEN]" Click="ThemeTerminal_Click" FontSize="13"/>
+                        <MenuItem Header="[WINDOWS DOS]" Click="ThemeDOS_Click" FontSize="13"/>
+                        <MenuItem Header="[macOS AQUA]" Click="ThemeMacOS_Click" FontSize="13"/>
+                        <MenuItem Header="[AMBER TERMINAL]" Click="ThemeAmber_Click" FontSize="13"/>
+                    </MenuItem>
+                </Menu>
+                
+                <!-- Progress Bar -->
+                <ProgressBar Grid.Column="2" x:Name="ScanProgress" Height="8" VerticalAlignment="Center" Margin="20,0,0,0" Visibility="Collapsed" IsIndeterminate="True"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Row="2" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Network Nodes -->
+            <GroupBox Grid.Column="0" Header="[ NETWORK NODES ]" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Search -->
+                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <TextBox x:Name="SearchTextBox" 
+                                 Height="30"
+                                 TextChanged="SearchTextBox_TextChanged"/>
+                        <TextBlock Text="&gt; SEARCH NODES..." 
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0"
+                                   Foreground="#00AA00"
+                                   IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchTextBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                    
+                    <ListView x:Name="NodesListView" 
+                              Grid.Row="1"
+                              SelectionChanged="NodesListView_SelectionChanged">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="STATUS" Width="80">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="[ONLINE]" Foreground="#00FF00" FontWeight="Bold"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="HOSTNAME" Width="220" DisplayMemberBinding="{Binding DeviceName}"/>
+                                <GridViewColumn Header="IP ADDRESS" Width="150" DisplayMemberBinding="{Binding IPAddress}"/>
+                                <GridViewColumn Header="MAC ADDRESS" Width="180" DisplayMemberBinding="{Binding MacAddress}"/>
+                                <GridViewColumn Header="TYPE" Width="120" DisplayMemberBinding="{Binding Status}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                    
+                    <TextBlock Grid.Row="2" 
+                               x:Name="NodeCountText"
+                               Text="&gt; NODES DETECTED: 0 | SCAN REQUIRED"
+                               Margin="0,10,0,0"
+                               FontWeight="Bold"/>
+                    
+                    <WrapPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                        <Button Content="[RDP]" Width="110" Height="32" Margin="3" Click="ConnectRDP_Click"/>
+                        <Button Content="[VNC]" Width="110" Height="32" Margin="3" Click="ConnectVNC_Click"/>
+                        <Button Content="[SSH]" Width="110" Height="32" Margin="3" Click="ConnectSSH_Click"/>
+                        <Button Content="[FILES]" Width="110" Height="32" Margin="3" Click="OpenFiles_Click"/>
+                        <Button Content="[PROBE]" Width="110" Height="32" Margin="3" Click="DetectServices_Click"/>
+                    </WrapPanel>
+                </Grid>
+            </GroupBox>
+
+            <!-- Active Shares -->
+            <GroupBox Grid.Column="2" Header="[ ACTIVE SHARES ]" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <ListView x:Name="SharesListView" Grid.Row="0">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="NAME" Width="140" DisplayMemberBinding="{Binding Name}"/>
+                                <GridViewColumn Header="TYPE" Width="80" DisplayMemberBinding="{Binding Type}"/>
+                                <GridViewColumn Header="PATH" Width="200" DisplayMemberBinding="{Binding Path}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                    
+                    <TextBlock Grid.Row="1" 
+                               x:Name="ShareStatusText"
+                               Text="&gt; NO ACTIVE SHARES"
+                               Margin="0,10,0,10"
+                               FontWeight="Bold"/>
+                    
+                    <Button Grid.Row="2" Content="[REMOVE SHARE]" Click="RemoveShare_Click"/>
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="3" BorderBrush="#00FF00" BorderThickness="2" Padding="10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="█ " Foreground="#00FF00" FontSize="16" x:Name="StatusIndicator"/>
+                    <TextBlock Text="STATUS: " FontWeight="Bold"/>
+                    <TextBlock x:Name="StatusText" Text="READY FOR COMMANDS" Foreground="#33FF33"/>
+                </StackPanel>
+                
+                <TextBlock Grid.Column="2" 
+                           x:Name="TimestampText" 
+                           Text=""
+                           FontSize="10"/>
+            </Grid>
+        </Border>
+
+        <!-- Terminal Log -->
+        <GroupBox Grid.Row="4" Header="[ SYSTEM TERMINAL ]" Padding="10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                    <TextBox x:Name="TerminalTextBox" 
+                             Background="#000000"
+                             Foreground="#00FF00"
+                             FontFamily="Consolas"
+                             FontSize="11"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             BorderThickness="0"/>
+                </ScrollViewer>
+                
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+                    <Button Content="[SHOW AUTH KEY]" Width="120" Height="28" Margin="0,0,5,0" Click="ShowAuthKey_Click"/>
+                    <Button Content="[COPY LOG]" Width="100" Height="28" Margin="0,0,5,0" Click="CopyLog_Click"/>
+                    <Button Content="[CLEAR LOG]" Width="100" Height="28" Click="ClearLog_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>

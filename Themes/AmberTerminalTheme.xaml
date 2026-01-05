@@ -1,0 +1,67 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- Retro Amber Terminal Theme Colors -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#000000"/>
+    <SolidColorBrush x:Key="ForegroundBrush" Color="#FFBB00"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF9900"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#FF9900"/>
+    <SolidColorBrush x:Key="HighlightBrush" Color="#FF6600"/>
+    <SolidColorBrush x:Key="DimBrush" Color="#CC8800"/>
+    
+    <Style TargetType="Window">
+        <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+    </Style>
+    
+    <Style TargetType="Border">
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+    </Style>
+    
+    <Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+    </Style>
+    
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="#000000"/>
+        <Setter Property="Foreground" Value="#FFBB00"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    
+    <Style TargetType="GroupBox">
+        <Setter Property="Foreground" Value="#FFBB00"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+    </Style>
+    
+    <Style TargetType="ListView">
+        <Setter Property="Background" Value="#0A0A00"/>
+        <Setter Property="Foreground" Value="#FFBB00"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+    </Style>
+    
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="#0A0A00"/>
+        <Setter Property="Foreground" Value="#FFBB00"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+    </Style>
+    
+    <Style TargetType="MenuItem">
+        <Setter Property="Background" Value="#000000"/>
+        <Setter Property="Foreground" Value="#FFBB00"/>
+    </Style>
+    
+    <Style TargetType="Menu">
+        <Setter Property="Background" Value="#000000"/>
+        <Setter Property="Foreground" Value="#FFBB00"/>
+    </Style>
+    
+    <Style TargetType="GridViewColumnHeader">
+        <Setter Property="Background" Value="#1A0F00"/>
+        <Setter Property="Foreground" Value="#FFBB00"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="BorderBrush" Value="#FF9900"/>
+        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        <Setter Property="Padding" Value="5,3"/>
+    </Style>
+</ResourceDictionary>
